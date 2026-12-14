@@ -128,7 +128,11 @@
 				const data = new URLSearchParams({ email, lang, page: location.pathname + location.search });
 				// no-cors: Google no deja leer la respuesta desde otra web, pero el correo llega a la hoja
 				fetch(S.newsletterSheetUrl, { method: "POST", mode: "no-cors", body: data })
-					.then(() => { msg.textContent = t("community.done"); form.reset(); })
+					.then(() => {
+						// gracias en grande: se esconde el formulario para que no se apunten dos veces
+						msg.innerHTML = `<strong class="newsletter__thanks">${t("community.thanks")}</strong>${t("community.done")}`;
+						form.reset(); form.classList.add("is-done");
+					})
 					.catch(() => { msg.textContent = t("community.fail"); })
 					.finally(() => { btn.disabled = false; });
 				return;
