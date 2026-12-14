@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Mailing List Signup · Encore House: Marco Polo</title>
+	<meta name="description" content="Encore House: Marco Polo is an atmospheric horror puzzle game where your voice is your lifeline: when you hear “Marco”, answer “Polo” into your mic to survive. Wishlist it on Steam." />
+	<meta name="theme-color" content="#0b0907" />
+
+	<meta property="og:type" content="website" />
+	<meta property="og:title" content="Encore House: Marco Polo · Save your spot for the upcoming beta" />
+	<meta property="og:description" content="Save your spot for the Encore House: Marco Polo playtests." />
+	<meta property="og:image" content="https://malakitogames.com/assets/brand/og_image.jpg" />
+	<meta property="og:url" content="https://malakitogames.com/newsletter/" />
+	<meta name="twitter:card" content="summary_large_image" />
+
+	<link rel="icon" href="../assets/brand/favicon.ico" sizes="any" />
+	<link rel="icon" type="image/png" href="../assets/brand/favicon.png" />
+	<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png" />
+	<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/EncoreKid-Regular.woff2" crossorigin />
+	<link rel="stylesheet" href="../css/style.css?v=59432ec9" />
+	<link rel="stylesheet" href="../css/edge.css?v=f5a3320f" />
+	<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/CormorantSC-Bold.woff2" crossorigin />
+	<style>
+		/* Página de alta a la lista de correo: una sola hoja de cartón, a pantalla completa */
+		.nl-page .band { margin-top: 0; }
+		.nl-page .sheet__in { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+		.nl-page .band__content { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+			padding-top: clamp(40px, 7vh, 90px); padding-bottom: clamp(30px, 5vh, 60px); }
+		.nl-page__logo { display: block; width: min(300px, 60vw); margin: 0 auto 1.4rem; }
+		.nl-page__logo img { width: 100%; height: auto; filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.8)); }
+		.nl-page__title { max-width: 18ch; margin: 0 auto 1.4rem; }
+		.nl-page__text { max-width: 56ch; margin: 0 auto 2rem; text-align: left; }
+		.nl-page__text p { margin: 0 0 1em; font-size: 1.1rem; line-height: 1.55; color: var(--paper-dim); }
+		.nl-page .newsletter { margin-bottom: 0; }
+		.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+		.nl-page .lang { position: absolute; top: 18px; right: 18px; z-index: 3; }
+	</style>
+	<script src="../js/config.js?v=bae7c862"></script>
+	<script src="../js/i18n.js?v=8a4803df"></script>
+	<script src="../js/edge-profile.js?v=1e4b72f5"></script>
+	<script src="../js/main.js?v=42faa81e" defer></script>
+</head>
+<body class="nl-page" data-title="nl.title">
+
+	<main>
+		<section class="band band--last">
+			<div class="sheet">
+				<div class="sheet__in">
+					<div class="band__bg" style="background-image:url('../assets/shots/shot_008_bg.webp')"></div>
+					<div class="band__veil band__veil--deep"></div>
+					<div class="grain"></div>
+					<div class="stars stars--comm-l" aria-hidden="true"><i style="background-image:url('../assets/stars/stars_1_0.webp')"></i><i style="background-image:url('../assets/stars/stars_1_1.webp')"></i><i style="background-image:url('../assets/stars/stars_1_2.webp')"></i></div>
+					<div class="stars stars--comm-r" aria-hidden="true"><i style="background-image:url('../assets/stars/stars_2_0.webp')"></i><i style="background-image:url('../assets/stars/stars_2_1.webp')"></i><i style="background-image:url('../assets/stars/stars_2_2.webp')"></i></div>
+					<button class="lang js-lang" type="button" aria-label="Ver en español" title="Ver en español">
+						<span class="lang__flag lang__flag--es" aria-hidden="true"></span>
+						<span class="lang__flag lang__flag--en" aria-hidden="true"></span>
+						<span class="lang__code"></span>
+					</button>
+
+					<div class="band__content">
+						<div class="nl-page__logo"><img src="../assets/brand/encore_house_logo.webp" alt="Encore House: Marco Polo" width="1061" height="695" /></div>
+						<h1 class="title title--center nl-page__title" data-i18n="nl.h">Save your spot for the upcoming beta</h1>
+
+						<div class="nl-page__text">
+							<p data-i18n="nl.p1">You’re probably here because you saw one of my posts about my upcoming horror game, <em>Encore House: Marco Polo</em>, where your voice is your lifeline: when you hear “Marco”, answer “Polo” into your mic to survive.</p>
+							<p data-i18n="nl.p2">I’m still working on the game, but when I’m ready to invite playtesters, you’ll be the first to know. Save your spot by signing up below. I’m only picking playtesters from my mailing list, so this is the only way to play the game before anyone else.</p>
+							<p data-i18n="nl.p3">I’ll also be sharing development progress as the beta gets closer. Expect one email a month, with cool screenshots.</p>
+						</div>
+
+						<form class="newsletter js-newsletter" novalidate>
+							<label class="newsletter__label visually-hidden" for="nl-email" data-i18n="community.mail">Get updates on Encore House: Marco Polo straight to your inbox</label>
+							<div class="newsletter__row">
+								<input id="nl-email" type="email" name="email" autocomplete="email" required data-i18n-ph="community.ph" placeholder="you@example.com" />
+								<button class="btn" type="submit" data-i18n="nl.send">Save my spot</button>
+							</div>
+							<input class="newsletter__trap" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+							<p class="newsletter__msg" role="status" hidden></p>
+							<p class="newsletter__privacy"><span data-i18n="privacy.unsub">Unsubscribe anytime.</span> <a href="/legal.html" data-i18n="privacy.link">Privacy policy</a></p>
+						</form>
+					</div>
+
+				</div>
+			</div>
+		</section>
+	</main>
+</body>
+</html>

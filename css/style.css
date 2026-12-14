@@ -18,6 +18,13 @@
 	font-weight: 400; font-style: italic; font-display: swap;
 	size-adjust: 117%;
 }
+/* Cormorant SC Bold: la letra de «MARCO POLO» del logo (y del menú del juego). Para los títulos. */
+@font-face {
+	font-family: "Cormorant SC";
+	font-weight: 700;
+	font-display: swap;
+	src: url("../assets/fonts/CormorantSC-Bold.woff2") format("woff2");
+}
 @font-face {
 	font-family: "EncoreKid";
 	src: url("../assets/fonts/EncoreKid-Regular.woff2") format("woff2");
@@ -38,6 +45,8 @@
 
 	--font-display: "EncoreKid", "Comic Sans MS", "Segoe Print", cursive;
 	--font-body: "EB Garamond", Georgia, "Times New Roman", serif;
+	--font-title: "Cormorant SC", "EB Garamond", Georgia, serif;
+	--title-color: rgb(237, 227, 203);   /* el crema de «MARCO POLO» */
 
 	--edge-h: clamp(84px, 12.2vw, 176px);   /* alto de la tira del borde roto */
 	--gutter: clamp(18px, 5vw, 56px);
@@ -72,20 +81,19 @@ body::before {
 }
 
 /* ============ Tipografía ============ */
+/* Títulos: la letra de «MARCO POLO» del logo, sin borde (antes: letra de niño con trazo y sombra dura) */
 .title {
-	font-family: var(--font-display);
-	font-weight: 400;
-	font-size: clamp(2.1rem, 4.4vw, 3.7rem);
-	line-height: 1.02;
-	letter-spacing: 0.01em;
-	margin: 0 0 0.5em;
-	color: var(--paper);
-	-webkit-text-stroke: 0.035em var(--paper);   /* engorda la letra de niño */
-	paint-order: stroke fill;
-	text-shadow: 0 3px 0 rgba(0, 0, 0, 0.55), 0 0 30px rgba(0, 0, 0, 0.6);
+	font-family: var(--font-title);
+	font-weight: 700;
+	font-size: clamp(2rem, 4vw, 3.2rem);
+	line-height: 1.1;
+	letter-spacing: 0.06em;
+	margin: 0 0 0.6em;
+	color: var(--title-color);
+	text-shadow: 0 2px 14px rgba(0, 0, 0, 0.6);
 	text-wrap: balance;
 }
-.title, .btn { text-transform: uppercase; }
+.btn { text-transform: uppercase; }
 .title--center { text-align: center; }
 p { margin: 0 0 1em; color: var(--paper-dim); max-width: 62ch; }
 
@@ -323,10 +331,10 @@ main > section:nth-child(6) { z-index: 5; }
 /* ============ Mecánicas ============ */
 .mechanics { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(28px, 4vw, 56px) clamp(24px, 3.5vw, 48px); margin-top: 1.5rem; }
 .mech h3 {
-	font: 400 clamp(1.5rem, 2.2vw, 2rem)/1.1 var(--font-display);
+	font: 700 clamp(1.5rem, 2.2vw, 2rem)/1.1 var(--font-title);
+	letter-spacing: 0.05em;
 	margin: 0.9rem 0 0.3rem;
 	color: var(--kraft);
-	-webkit-text-stroke: 0.03em var(--kraft);
 }
 .mech p { font-size: 0.95em; margin: 0; }
 .mech__media {
@@ -507,3 +515,10 @@ main > section:nth-child(6) { z-index: 5; }
 /* ============ Tráiler ============ */
 .trailer__frame { width: min(1280px, 92vw); aspect-ratio: 16 / 9; background: #000; box-shadow: 0 20px 60px #000; }
 .trailer__frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+/* Redes al final de la web: solo iconos */
+.socials--icons { justify-content: center; gap: 1rem clamp(1.4rem, 3.5vw, 2.6rem); position: relative; z-index: 2; margin: 0 auto 1.6rem; }
+.socials--icons a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.socials--icons svg { width: 1.7rem; height: 1.7rem; }
+.community__lead { font-size: 1.15rem; margin: 0 auto 1.6rem; max-width: 46ch; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
