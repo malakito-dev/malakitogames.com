@@ -123,18 +123,18 @@
 			}
 			if (form.website.value) return;   // campo trampa: solo lo rellenan los bots
 			if (S.newsletterSheetUrl) {
-				const btn = form.querySelector("button");
-				btn.disabled = true; msg.textContent = t("community.sending"); msg.hidden = false;
 				const data = new URLSearchParams({ email, lang, page: location.pathname + location.search });
-				// no-cors: Google no deja leer la respuesta desde otra web, pero el correo llega a la hoja
-				fetch(S.newsletterSheetUrl, { method: "POST", mode: "no-cors", body: data })
-					.then(() => {
-						// gracias en grande: se esconde el formulario para que no se apunten dos veces
-						msg.innerHTML = `<strong class="newsletter__thanks">${t("community.thanks")}</strong>${t("community.done")}`;
-						form.reset(); form.classList.add("is-done");
-					})
-					.catch(() => { msg.textContent = t("community.fail"); })
-					.finally(() => { btn.disabled = false; });
+				// El gracias sale al instante: el script de Google tarda unos segundos (hoja + Sender)
+				// y con no-cors tampoco se puede leer su respuesta, así que no hay nada que esperar.
+				// keepalive: el envío termina aunque la persona cierre la pestaña enseguida.
+				msg.innerHTML = `<strong class="newsletter__thanks">${t("community.thanks")}</strong>${t("community.done")}`;
+				msg.hidden = false; form.classList.add("is-done");
+				fetch(S.newsletterSheetUrl, { method: "POST", mode: "no-cors", body: data, keepalive: true })
+					.then(() => form.reset())
+					.catch(() => {
+						// solo falla si no hay conexión: se devuelve el formulario con el correo escrito
+						form.classList.remove("is-done"); msg.textContent = t("community.fail");
+					});
 				return;
 			}
 			if (addr) {
